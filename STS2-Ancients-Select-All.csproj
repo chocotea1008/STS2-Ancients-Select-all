@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ancient_all_relics_scroll</AssemblyName>
+    <RootNamespace>AncientsSelectAll</RootNamespace>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <Nullable>enable</Nullable>
+    <TargetFramework>netcoreapp9.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="sts2">
+      <HintPath>..\..\data_sts2_windows_x86_64\sts2.dll</HintPath>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>..\..\data_sts2_windows_x86_64\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>..\..\data_sts2_windows_x86_64\GodotSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="DeployMod" AfterTargets="Build">
+    <PropertyGroup>
+      <DeployDir>..\..\mods\ancient_all_relics_scroll</DeployDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(DeployDir)" />
+    <Copy SourceFiles="$(TargetDir)ancient_all_relics_scroll.dll" DestinationFolder="$(DeployDir)" />
+    <Copy SourceFiles="mod_manifest.json" DestinationFiles="$(DeployDir)\ancient_all_relics_scroll_manifest.json" />
+    <Copy SourceFiles="ancient_all_relics_scroll.config.json" DestinationFiles="$(DeployDir)\ancient_all_relics_scroll.config.json" Condition="!Exists('$(DeployDir)\\ancient_all_relics_scroll.config.json')" />
+  </Target>
+</Project>

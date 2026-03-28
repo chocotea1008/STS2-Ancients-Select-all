@@ -1,0 +1,10 @@
+{
+  "id": "ancient_all_relics_scroll",
+  "name": "Ancients-Select-all",
+  "author": "Codex",
+  "description": "Shows every currently possible relic option for ancient relic events and keeps the list scrollable inside the original 3-choice area.",
+  "version": "1.0.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": true
+}

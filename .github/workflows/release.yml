@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Prepare release assets
+        run: |
+          mkdir -p dist
+          cp release/ancient_all_relics_scroll.zip dist/Ancients-Select-all-${GITHUB_REF_NAME#v}.zip
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1; then
+            echo "Release ${GITHUB_REF_NAME} already exists."
+            exit 0
+          fi
+
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/Ancients-Select-all-${GITHUB_REF_NAME#v}.zip" \
+            "release/ancient_all_relics_scroll/ancient_all_relics_scroll.dll" \
+            "release/ancient_all_relics_scroll/ancient_all_relics_scroll_manifest.json" \
+            "release/ancient_all_relics_scroll/ancient_all_relics_scroll.config.json" \
+            --title "Ancients-Select-all ${GITHUB_REF_NAME#v}" \
+            --notes "Initial release for Ancients-Select-all."
